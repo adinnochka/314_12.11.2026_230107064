@@ -1,0 +1,85 @@
+{
+  "student_id": 230107064,
+  "backend": "omp",
+  "openmp_probe_result": 288,
+  "logical_cpus": 16,
+  "ITERS_T2": 36570000,
+  "PAD_STRIDE": 40,
+  "padding_bytes_between_active_row_starts": 320,
+  "thread_results": {
+    "1": {
+      "unpadded_seconds": 0.08307260001311079,
+      "padded_seconds": 0.08658670005388558,
+      "unpadded_state": [
+        42447961578560
+      ],
+      "padded_state_column_0": [
+        42447961578560
+      ],
+      "exact_elementwise_match": true,
+      "active_threads_expected": 1
+    },
+    "2": {
+      "unpadded_seconds": 0.0827047000057064,
+      "padded_seconds": 0.08389109995914623,
+      "unpadded_state": [
+        42447961578560,
+        25618796408661
+      ],
+      "padded_state_column_0": [
+        42447961578560,
+        25618796408661
+      ],
+      "exact_elementwise_match": true,
+      "active_threads_expected": 2
+    },
+    "4": {
+      "unpadded_seconds": 0.08789959998102859,
+      "padded_seconds": 0.08469990000594407,
+      "unpadded_state": [
+        42447961578560,
+        25618796408661,
+        5940825699780,
+        64362645136745
+      ],
+      "padded_state_column_0": [
+        42447961578560,
+        25618796408661,
+        5940825699780,
+        64362645136745
+      ],
+      "exact_elementwise_match": true,
+      "active_threads_expected": 4
+    },
+    "8": {
+      "unpadded_seconds": 0.08569300000090152,
+      "padded_seconds": 0.08652890002122149,
+      "unpadded_state": [
+        42447961578560,
+        25618796408661,
+        5940825699780,
+        64362645136745,
+        22974050432458,
+        5225095567282,
+        56950175112546,
+        61440529299824
+      ],
+      "padded_state_column_0": [
+        42447961578560,
+        25618796408661,
+        5940825699780,
+        64362645136745,
+        22974050432458,
+        5225095567282,
+        56950175112546,
+        61440529299824
+      ],
+      "exact_elementwise_match": true,
+      "active_threads_expected": 8
+    }
+  },
+  "speedup_8_threads_unpadded_vs_1": 0.9694210730425686,
+  "speedup_8_threads_padded_vs_1": 1.0006679852933518,
+  "padding_speedup_at_8_threads_unpadded_over_padded": 0.9903396435166174,
+  "diagnosis_t2": "False sharing occurs when different workers update different int64 values that occupy the same 64-byte cache line; the variables are logically separate but the coherence protocol tracks ownership at cache-line granularity. Under MESI, a core that writes a line requests exclusive or modified ownership, invalidating other cores' shared copies. Adjacent per-thread counters therefore cause repeated ownership transfers and cache invalidations even though there is no data race. Padding each worker's active value into a separate cache line reduces this coherence traffic. The padded and unpadded kernels should still produce identical per-thread states because the arithmetic sequence is unchanged."
+}

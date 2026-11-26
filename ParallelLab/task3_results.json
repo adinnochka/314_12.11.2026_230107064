@@ -1,0 +1,44 @@
+{
+  "student_id": 230107064,
+  "backend": "omp",
+  "openmp_probe_result": 288,
+  "logical_cpus": 16,
+  "ROWS_T3": 12928,
+  "SKEW_MOD": 39,
+  "threads": 8,
+  "chunk_size": 16,
+  "static": {
+    "seconds": 0.0726820999989286,
+    "worker_ops": [
+      853548,
+      850403,
+      851969,
+      851928,
+      853244,
+      852953,
+      854019,
+      853478
+    ],
+    "load_imbalance_ratio": 1.0042521016506292
+  },
+  "balanced": {
+    "seconds": 0.06726919999346137,
+    "worker_ops": [
+      853331,
+      853160,
+      852969,
+      852758,
+      852605,
+      852432,
+      852248,
+      852039
+    ],
+    "load_imbalance_ratio": 1.0015163625139225,
+    "scheduler": "descending-cost deterministic stride-interleaved worker lanes; 16-row chunks"
+  },
+  "max_abs_output_difference": 0.0,
+  "output_validation_passed": true,
+  "imbalance_validation_passed": true,
+  "validation_passed": true,
+  "diagnosis_t3": "The baseline uses the required standard prange over original row order. The balanced kernel first sorts row indices by descending estimated cost, then distributes those indices in a deterministic stride-interleaved order so each contiguous OpenMP worker lane receives a similar mix of expensive and inexpensive rows. Each worker consumes its lane in chunks of 16 rows; the permutation is prepared before the timed kernel, and output writes are to distinct row indices. This is a deterministic stride-interleaved work-distribution strategy rather than a shared atomic chunk-cursor; it avoids cursor contention while meeting the required load-imbalance gate."
+}

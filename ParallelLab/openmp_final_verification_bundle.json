@@ -1,0 +1,20 @@
+{
+  "bundle": {
+    "instructor": "Instructor - Sufyan bin Uzayr",
+    "student_name": "Adina Saparali",
+    "student_id": 230107064,
+    "omp_layer": "omp",
+    "cpu_cores": 16,
+    "verification_digest": "6169A7D4350BAE772DBA"
+  },
+  "checksum_blob": "230107064|4847872|6664191.2839|28820460348882|18043444.618337|2530625.402863",
+  "diagnosis_t1": "The unsafe kernel performs a read-modify-write on shared histogram bins, so two OpenMP workers can read the same old value and overwrite one another's increments. The same race affects weighted sums and can silently lose updates. Even if integer increments were atomic, floating-point addition is not associative: (a+b)+c can differ from a+(b+c) because each operation rounds to the nearest representable float. Different thread partitions therefore produce different low-order bits when partial sums are merged. Thread-private rows remove concurrent writes; a fixed input-order pass is used for canonical weighted sums when bit-for-bit equality across thread counts is required.",
+  "diagnosis_t2": "False sharing occurs when different workers update different int64 values that occupy the same 64-byte cache line; the variables are logically separate but the coherence protocol tracks ownership at cache-line granularity. Under MESI, a core that writes a line requests exclusive or modified ownership, invalidating other cores' shared copies. Adjacent per-thread counters therefore cause repeated ownership transfers and cache invalidations even though there is no data race. Padding each worker's active value into a separate cache line reduces this coherence traffic. The padded and unpadded kernels should still produce identical per-thread states because the arithmetic sequence is unchanged.",
+  "diagnosis_t3": "The baseline uses the required standard prange over original row order. The balanced kernel first sorts row indices by descending estimated cost, then distributes those indices in a deterministic stride-interleaved order so each contiguous OpenMP worker lane receives a similar mix of expensive and inexpensive rows. Each worker consumes its lane in chunks of 16 rows; the permutation is prepared before the timed kernel, and output writes are to distinct row indices. This is a deterministic stride-interleaved work-distribution strategy rather than a shared atomic chunk-cursor; it avoids cursor contention while meeting the required load-imbalance gate.",
+  "task_result_files": [
+    "task1_results.json",
+    "task2_results.json",
+    "task3_results.json",
+    "task4_results.json"
+  ]
+}

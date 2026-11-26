@@ -1,0 +1,131 @@
+{
+  "student_id": 230107064,
+  "backend": "omp",
+  "openmp_probe_result": 544,
+  "logical_cpus": 16,
+  "N_T1": 4847872,
+  "BINS_T1": 59,
+  "single_thread_reference_seconds": 1.6550161000341177,
+  "buggy_8_thread_runs": [
+    {
+      "run": 1,
+      "lost_counts": 657680,
+      "max_hist_bin_discrepancy": 11497,
+      "max_weight_bin_discrepancy": 37569.82634963519,
+      "seconds": 0.13442790001863614
+    },
+    {
+      "run": 2,
+      "lost_counts": 999068,
+      "max_hist_bin_discrepancy": 17216,
+      "max_weight_bin_discrepancy": 25451.74959493836,
+      "seconds": 0.14447080000536516
+    },
+    {
+      "run": 3,
+      "lost_counts": 1067124,
+      "max_hist_bin_discrepancy": 18418,
+      "max_weight_bin_discrepancy": 26294.385092106095,
+      "seconds": 0.152978099999018
+    },
+    {
+      "run": 4,
+      "lost_counts": 1003626,
+      "max_hist_bin_discrepancy": 17373,
+      "max_weight_bin_discrepancy": 24819.271006529787,
+      "seconds": 0.1678544000023976
+    },
+    {
+      "run": 5,
+      "lost_counts": 1053674,
+      "max_hist_bin_discrepancy": 18203,
+      "max_weight_bin_discrepancy": 26403.033784370127,
+      "seconds": 0.159117300005164
+    },
+    {
+      "run": 6,
+      "lost_counts": 1058213,
+      "max_hist_bin_discrepancy": 18232,
+      "max_weight_bin_discrepancy": 26060.843362983593,
+      "seconds": 0.163652999966871
+    },
+    {
+      "run": 7,
+      "lost_counts": 1019796,
+      "max_hist_bin_discrepancy": 17634,
+      "max_weight_bin_discrepancy": 25301.40046669013,
+      "seconds": 0.15066139999544248
+    },
+    {
+      "run": 8,
+      "lost_counts": 1063363,
+      "max_hist_bin_discrepancy": 18325,
+      "max_weight_bin_discrepancy": 26103.86927331319,
+      "seconds": 0.14709489996312186
+    },
+    {
+      "run": 9,
+      "lost_counts": 1038458,
+      "max_hist_bin_discrepancy": 17930,
+      "max_weight_bin_discrepancy": 25526.87924082027,
+      "seconds": 0.14936340000713244
+    },
+    {
+      "run": 10,
+      "lost_counts": 1024084,
+      "max_hist_bin_discrepancy": 17755,
+      "max_weight_bin_discrepancy": 25358.661995628136,
+      "seconds": 0.149032499990426
+    }
+  ],
+  "safe_kernel": {
+    "1": {
+      "seconds": 3.544450199988205,
+      "sum_hist": 4847872,
+      "active_workers": 1,
+      "worker_hits": [
+        4847872
+      ],
+      "bit_identical_to_1_thread": true
+    },
+    "2": {
+      "seconds": 0.08287640003254637,
+      "sum_hist": 4847872,
+      "active_workers": 2,
+      "worker_hits": [
+        2423936,
+        2423936
+      ],
+      "bit_identical_to_1_thread": true
+    },
+    "4": {
+      "seconds": 0.10109160002321005,
+      "sum_hist": 4847872,
+      "active_workers": 4,
+      "worker_hits": [
+        1211968,
+        1211968,
+        1211968,
+        1211968
+      ],
+      "bit_identical_to_1_thread": true
+    },
+    "8": {
+      "seconds": 0.06420429999707267,
+      "sum_hist": 4847872,
+      "active_workers": 8,
+      "worker_hits": [
+        605984,
+        605984,
+        605984,
+        605984,
+        605984,
+        605984,
+        605984,
+        605984
+      ],
+      "bit_identical_to_1_thread": true
+    }
+  },
+  "diagnosis_t1": "The unsafe kernel performs a read-modify-write on shared histogram bins, so two OpenMP workers can read the same old value and overwrite one another's increments. The same race affects weighted sums and can silently lose updates. Even if integer increments were atomic, floating-point addition is not associative: (a+b)+c can differ from a+(b+c) because each operation rounds to the nearest representable float. Different thread partitions therefore produce different low-order bits when partial sums are merged. Thread-private rows remove concurrent writes; a fixed input-order pass is used for canonical weighted sums when bit-for-bit equality across thread counts is required."
+}

@@ -1,0 +1,47 @@
+{
+  "student_id": 230107064,
+  "backend": "omp",
+  "grid": [
+    384,
+    640
+  ],
+  "omega_sor": 1.72,
+  "pad_stride": 40,
+  "sweeps": 600,
+  "probe_result": 2997,
+  "results": [
+    {
+      "threads": 1,
+      "seconds": 0.39341340004466474,
+      "max_delta": 0.05118090911537365,
+      "max_abs_diff_vs_1_thread": 0.0,
+      "validation_passed": true,
+      "speedup_vs_1_thread": 1.0
+    },
+    {
+      "threads": 2,
+      "seconds": 0.30284419999225065,
+      "max_delta": 0.05118090911537365,
+      "max_abs_diff_vs_1_thread": 0.0,
+      "validation_passed": true,
+      "speedup_vs_1_thread": 1.2990620261333439
+    },
+    {
+      "threads": 4,
+      "seconds": 0.19637079996755347,
+      "max_delta": 0.05118090911537365,
+      "max_abs_diff_vs_1_thread": 0.0,
+      "validation_passed": true,
+      "speedup_vs_1_thread": 2.0034210794561553
+    },
+    {
+      "threads": 8,
+      "seconds": 0.11590630002319813,
+      "max_delta": 0.05118090911537365,
+      "max_abs_diff_vs_1_thread": 0.0,
+      "validation_passed": true,
+      "speedup_vs_1_thread": 3.394236551127288
+    }
+  ],
+  "all_validation_passed": true
+}
